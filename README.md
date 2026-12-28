@@ -50,18 +50,17 @@ O notebook também classifica o que ninguém rotulou e grava em `previsoes`, da 
 
 ## Arquitetura
 
-```mermaid
-flowchart LR
-    G[GitHub] -->|deploy| A
-    U[Cientista de dados] -->|login do Databricks| A[Databricks Apps<br/>Streamlit]
-    A -->|identidade do app| W[SQL warehouse]
-    W --> M[(mensagens)]
-    W --> R[(rotulos)]
-    A --> T[treino.csv]
-    M --> N[Notebook de treino]
-    R --> N
-    N --> P[(previsoes)]
-```
+![O código sai do GitHub para o app Rotula, no Databricks Apps. O app usa o SQL warehouse para ler a tabela mensagens e para ler e gravar na tabela rotulos. Um notebook lê as duas tabelas, treina o modelo e grava a tabela previsoes.](docs/arquitetura.png)
+
+| Parte | O que faz |
+|---|---|
+| GitHub | Guarda o código que o Databricks publica |
+| App Rotula | Mostra as telas em Streamlit, com o login do Databricks |
+| SQL warehouse | Executa as consultas do app, com a identidade dele |
+| `mensagens` | Textos que precisam de categoria |
+| `rotulos` | Histórico de rótulos e decisões, uma linha por clique |
+| Notebook de treino | Usa os rótulos confiáveis para treinar e avaliar o modelo |
+| `previsoes` | Categoria sugerida para o que ninguém rotulou |
 
 | Decisão | Motivo |
 |---|---|
