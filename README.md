@@ -34,6 +34,20 @@ As definições de cada categoria ficam em **Como usar**, dentro do app. Se a co
 | Divergências | Encontrar categorias mal definidas ou mensagens ambíguas |
 | Histórico de quem rotulou e quando | Auditar e refazer o conjunto de treino |
 
+## Resultado do modelo
+
+O notebook `03_treinar_modelo` treina um classificador simples (TF-IDF com regressão logística) e mede o acerto em 24 mensagens escritas à parte, que nunca entram no treino.
+
+| Exemplos rotulados | Acerto nas 24 mensagens novas |
+|---:|---:|
+| 40 | 50% (12) |
+| 100 | 58% (14) |
+| 200 | 62% (15) |
+
+Chutar sempre a mesma categoria acerta 25%. Os números supõem rótulos corretos e podem mudar com os seus. Com só 24 mensagens, cada uma vale 4 pontos percentuais: o teste demonstra o processo e não prova que o modelo serve para uso real.
+
+O notebook também classifica o que ninguém rotulou e grava em `previsoes`, da menor para a maior confiança. As primeiras são boas candidatas para rotular em seguida.
+
 ## Arquitetura
 
 ```mermaid
@@ -44,6 +58,9 @@ flowchart LR
     W --> M[(mensagens)]
     W --> R[(rotulos)]
     A --> T[treino.csv]
+    M --> N[Notebook de treino]
+    R --> N
+    N --> P[(previsoes)]
 ```
 
 | Decisão | Motivo |
@@ -89,32 +106,38 @@ ORDER BY criado_em DESC;
 
 O seu rótulo deve estar na primeira linha. A coluna `pessoa` guarda a parte do seu e-mail antes do `@`.
 
+### 6. Treinar o modelo
+
+Depois de rotular as 40 primeiras mensagens e revisar as divergências, abra `databricks/03_treinar_modelo` e clique em **Run all**.
+
 ## Rodar no computador
 
 Requer Python 3.11 ou mais novo. No PowerShell:
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python -m pip install -r app/requirements.txt pytest
+.venv\Scripts\python -m pip install -r app/requirements.txt pytest scikit-learn==1.9.1
 .venv\Scripts\python data/criar_banco_local.py local.db
 $env:BANCO_LOCAL = "$PWD\local.db"
 cd app
 ..\.venv\Scripts\python -m streamlit run app.py
 ```
 
-Nesse modo o app usa SQLite no lugar do Databricks. Para os testes, rode `.venv\Scripts\python -m pytest tests` na raiz.
+Nesse modo o app usa SQLite no lugar do Databricks. Para treinar com o CSV baixado do app, volte à raiz e rode `.venv\Scripts\python databricks/modelo.py treino.csv`. Para os testes, rode `.venv\Scripts\python -m pytest tests` na raiz.
 
 ## O que foi testado
 
 | Parte | Situação |
 |---|---|
 | Regras, gravação e telas | Testes automáticos e uso no computador, com SQLite |
+| Treino e avaliação do modelo | Testes automáticos e notebook simulado no computador |
 | Notebooks, permissões e publicação no Databricks Apps | Documentado, ainda não executado |
 
 ## Limites
 
 - No Free Edition são até 3 apps, e cada um para depois de 24 horas ligado. Basta iniciar de novo.
-- O app não treina o modelo: ele entrega os dados rotulados.
+- O treino roda no notebook, e o app não mostra as previsões.
+- As mensagens fictícias seguem modelos de frase parecidos. Mensagens reais variam mais e pedem mais exemplos.
 - Qualquer pessoa com acesso ao app pode rotular e revisar.
 
 ## Referências
