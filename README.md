@@ -1,0 +1,104 @@
+# App de rotulagem de dados com Databricks Apps
+
+Um app em Streamlit, hospedado no Databricks Apps, para classificar mensagens de clientes e montar o conjunto de treino de um modelo de texto. Cada clique vira uma linha em uma tabela Delta.
+
+Antes de treinar um classificador, alguém precisa rotular os exemplos. Em planilha, é difícil saber quem classificou o quê e se as pessoas concordam entre si. O app guarda o histórico, mede a concordância e só libera para treino o que teve consenso ou passou por revisão.
+
+As 200 mensagens são fictícias. Os 40 rótulos iniciais são de uma avaliadora também fictícia, `ana.ficticia`, com 6 erros colocados de propósito para que existam divergências.
+
+## O que o app faz
+
+| Aba | Para que serve |
+|---|---|
+| Rotular | Mostra uma mensagem por vez e grava a categoria escolhida |
+| Qualidade dos rótulos | Concordância entre duas pessoas, kappa de Cohen e revisão das divergências |
+| Conjunto de treino | Exemplos prontos, com download em CSV |
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    G[GitHub] -->|deploy| A
+    U[Cientista de dados] -->|login do Databricks| A[Databricks Apps<br/>Streamlit]
+    A -->|identidade do app| W[SQL warehouse]
+    W --> M[(mensagens)]
+    W --> R[(rotulos)]
+    A --> T[treino.csv]
+```
+
+| Decisão | Motivo |
+|---|---|
+| A tabela de rótulos só recebe linhas novas | Mudar de opinião não apaga o histórico; o app usa a última |
+| A sugestão de outra pessoa não aparece ao rotular | Ver a resposta alheia influenciaria a escolha |
+| Identidade do app, sem token | Nenhuma senha no repositório |
+| Escrita liberada só na tabela `rotulos` | O app não consegue alterar as mensagens |
+
+## Como rodar no Databricks
+
+Pré-requisito: uma conta no [Databricks Free Edition](https://www.databricks.com/learn/free-edition), sem custo.
+
+### 1. Criar as tabelas
+
+1. Em **Workspace**, clique em **Create > Git folder** e informe o endereço deste repositório.
+2. Abra `databricks/01_preparar_tabelas` e clique em **Run all**. A última célula deve mostrar `200 mensagens e 40 rótulos iniciais`.
+
+### 2. Criar o app
+
+1. No seletor de aplicativos, no canto superior direito, abra **Databricks Apps** e clique em **Create app**. Escolha criar um app personalizado e dê o nome `rotulagem`.
+2. Na configuração do Git, informe o endereço deste repositório e a branch `main`. Por ser público, ele não precisa de credencial.
+3. Em recursos, adicione o **SQL warehouse** com a permissão *Can use* e mantenha a chave `sql-warehouse`. O `app.yaml` usa essa chave.
+
+### 3. Dar as permissões
+
+1. Na aba **Environment** do app, copie o valor de `DATABRICKS_CLIENT_ID`.
+2. Abra `databricks/02_dar_permissoes`, cole o valor no campo `id_do_app` e execute.
+
+### 4. Publicar
+
+1. Na página do app, clique em **Deploy** e escolha **From Git**.
+2. Informe a branch `main` e, em **Source code path**, `app`.
+3. Quando terminar, abra o endereço do app e rotule a primeira mensagem.
+
+### 5. Conferir
+
+```sql
+SELECT pessoa, categoria, criado_em
+FROM workspace.rotulagem.rotulos
+ORDER BY criado_em DESC;
+```
+
+O seu rótulo deve estar na primeira linha. A coluna `pessoa` guarda a parte do seu e-mail antes do `@`.
+
+## Rodar no computador
+
+Requer Python 3.11 ou mais novo. No PowerShell:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r app/requirements.txt pytest
+.venv\Scripts\python data/criar_banco_local.py local.db
+$env:BANCO_LOCAL = "$PWD\local.db"
+cd app
+..\.venv\Scripts\python -m streamlit run app.py
+```
+
+Nesse modo o app usa SQLite no lugar do Databricks. Para os testes, rode `.venv\Scripts\python -m pytest tests` na raiz.
+
+## O que foi testado
+
+| Parte | Situação |
+|---|---|
+| Regras, gravação e telas | Testes automáticos e uso no computador, com SQLite |
+| Notebooks, permissões e publicação no Databricks Apps | Documentado, ainda não executado |
+
+## Limites
+
+- No Free Edition são até 3 apps, e cada um para depois de 24 horas ligado. Basta iniciar de novo.
+- O app não treina o modelo: ele entrega os dados rotulados.
+- Qualquer pessoa com acesso ao app pode rotular e revisar.
+
+## Referências
+
+- [Publicar um app](https://docs.databricks.com/aws/en/dev-tools/databricks-apps/deploy)
+- [Recursos do app](https://docs.databricks.com/aws/en/dev-tools/databricks-apps/resources)
+- [Limites do Free Edition](https://docs.databricks.com/aws/en/getting-started/free-edition-limitations)

@@ -1,0 +1,201 @@
+id_mensagem,canal,texto
+1,WhatsApp,"Não preciso mais de luminária, podem estornar?"
+2,WhatsApp,Já é a segunda vez que tenho problema com cafeteira.
+3,WhatsApp,O pedido do item relógio está atrasado e ninguém responde.
+4,App,"Cancelem o pedido, o prazo não me atende. Item: tênis."
+5,WhatsApp,Item relógio: tem garantia de quanto tempo?
+6,Site,Qual é o prazo de entrega para relógio?
+7,Site,Qual é o prazo de entrega para teclado?
+8,WhatsApp,A caixa chegou aberta. Item: luminária.
+9,WhatsApp,"Cancelem o pedido, o prazo não me atende. Item: cafeteira."
+10,Site,Já é a segunda vez que tenho problema com mochila.
+11,Site,"Comprei tênis por engano, cancelem por favor."
+12,WhatsApp,Embalagem caprichada. Item: luminária.
+13,Site,Produto relógio: veio diferente da foto do site.
+14,App,"Demorou um pouco, mas valeu a espera. Item: cadeira."
+15,App,"Chegou antes do prazo, adorei! Item: cafeteira."
+16,App,Recebi fone com defeito e quero uma solução.
+17,App,O pedido do item cadeira está atrasado e ninguém responde.
+18,Site,Produto cadeira: veio diferente da foto do site.
+19,App,"Ótimo, mais um dia sem receber o pedido. Parabéns pela demora. Item: cadeira."
+20,WhatsApp,Qual é o prazo de entrega para luminária?
+21,WhatsApp,Segunda compra de teclado e continuo satisfeito.
+22,App,Quero cancelar a compra. Item: mochila.
+23,WhatsApp,Como cancelo o pedido de tênis? Não quero mais.
+24,App,Embalagem caprichada. Item: cadeira.
+25,App,"Ótimo, mais um dia sem receber o pedido. Parabéns pela demora. Item: mochila."
+26,App,"Não preciso mais de relógio, podem estornar?"
+27,WhatsApp,"Cancelem o pedido, o prazo não me atende. Item: cadeira."
+28,WhatsApp,"Chegou antes do prazo, adorei! Item: luminária."
+29,App,Qual é o prazo de entrega para fone?
+30,App,"Produto mochila: qualidade excelente, recomendo."
+31,App,"Demorou um pouco, mas valeu a espera. Item: relógio."
+32,App,Item cadeira: tem garantia de quanto tempo?
+33,Site,O pedido do item teclado está atrasado e ninguém responde.
+34,App,Paguei frete rápido e levou duas semanas. Item: fone.
+35,WhatsApp,"Cancelem o pedido, o prazo não me atende. Item: teclado."
+36,App,Como faço para trocar o tamanho? Item: cadeira.
+37,Site,"Comprei fone por engano, cancelem por favor."
+38,WhatsApp,A caixa chegou aberta. Item: cadeira.
+39,Site,Desisti da compra porque achei mais barato. Item: tênis.
+40,App,Como faço para trocar o tamanho? Item: relógio.
+41,WhatsApp,"Cancelem o pedido, o prazo não me atende. Item: relógio."
+42,App,Desisti da compra porque achei mais barato. Item: relógio.
+43,WhatsApp,"Se eu desistir da compra, como funciona a devolução? Item: teclado."
+44,WhatsApp,Já é a segunda vez que tenho problema com fone.
+45,WhatsApp,Posso retirar luminária na loja?
+46,Site,Posso retirar fone na loja?
+47,App,Item luminária: tem garantia de quanto tempo?
+48,Site,Recebi luminária com defeito e quero uma solução.
+49,Site,"Produto tênis: qualidade excelente, recomendo."
+50,App,Embalagem caprichada. Item: teclado.
+51,App,Já é a segunda vez que tenho problema com cadeira.
+52,App,"Se eu desistir da compra, como funciona a devolução? Item: fone."
+53,WhatsApp,Produto cafeteira: veio diferente da foto do site.
+54,Site,Embalagem caprichada. Item: tênis.
+55,Site,Vocês têm luminária em outra cor?
+56,Site,Posso retirar cafeteira na loja?
+57,Site,"Ótimo, mais um dia sem receber o pedido. Parabéns pela demora. Item: teclado."
+58,Site,Produto teclado: veio diferente da foto do site.
+59,WhatsApp,Quero cancelar a compra. Item: fone.
+60,App,Qual é o prazo de entrega para mochila?
+61,WhatsApp,Vocês têm mochila em outra cor?
+62,WhatsApp,"Demorou um pouco, mas valeu a espera. Item: luminária."
+63,WhatsApp,Desisti da compra porque achei mais barato. Item: cafeteira.
+64,App,Já é a segunda vez que tenho problema com teclado.
+65,App,Quero cancelar a compra. Item: tênis.
+66,Site,Como cancelo o pedido de cadeira? Não quero mais.
+67,WhatsApp,"Produto cafeteira: qualidade excelente, recomendo."
+68,Site,Posso retirar tênis na loja?
+69,App,Paguei frete rápido e levou duas semanas. Item: teclado.
+70,App,Posso retirar relógio na loja?
+71,App,Posso retirar mochila na loja?
+72,App,"Ótimo, mais um dia sem receber o pedido. Parabéns pela demora. Item: tênis."
+73,WhatsApp,Item cafeteira: tem garantia de quanto tempo?
+74,Site,Posso retirar teclado na loja?
+75,App,"Produto cadeira: qualidade excelente, recomendo."
+76,Site,"Não preciso mais de cafeteira, podem estornar?"
+77,App,Como faço para trocar o tamanho? Item: mochila.
+78,Site,Recebi teclado com defeito e quero uma solução.
+79,Site,Vocês têm tênis em outra cor?
+80,App,Como faço para trocar o tamanho? Item: teclado.
+81,App,Produto tênis: veio diferente da foto do site.
+82,Site,O atendimento resolveu tudo em minutos. Pedido: cadeira.
+83,WhatsApp,Segunda compra de cafeteira e continuo satisfeito.
+84,App,"Demorou um pouco, mas valeu a espera. Item: tênis."
+85,App,Embalagem caprichada. Item: mochila.
+86,WhatsApp,"Comprei teclado por engano, cancelem por favor."
+87,WhatsApp,"Ótimo, mais um dia sem receber o pedido. Parabéns pela demora. Item: fone."
+88,App,A caixa chegou aberta. Item: mochila.
+89,App,O atendimento resolveu tudo em minutos. Pedido: fone.
+90,App,Desisti da compra porque achei mais barato. Item: mochila.
+91,App,Segunda compra de relógio e continuo satisfeito.
+92,Site,Como cancelo o pedido de relógio? Não quero mais.
+93,Site,O atendimento resolveu tudo em minutos. Pedido: cafeteira.
+94,Site,Segunda compra de luminária e continuo satisfeito.
+95,App,"Se eu desistir da compra, como funciona a devolução? Item: mochila."
+96,Site,"Se eu desistir da compra, como funciona a devolução? Item: luminária."
+97,App,Desisti da compra porque achei mais barato. Item: cadeira.
+98,App,Já é a segunda vez que tenho problema com tênis.
+99,Site,O pedido do item cafeteira está atrasado e ninguém responde.
+100,App,"Comprei relógio por engano, cancelem por favor."
+101,Site,"Ótimo, mais um dia sem receber o pedido. Parabéns pela demora. Item: luminária."
+102,Site,"Produto fone: qualidade excelente, recomendo."
+103,Site,"Cancelem o pedido, o prazo não me atende. Item: fone."
+104,Site,Já é a segunda vez que tenho problema com luminária.
+105,Site,Vocês têm fone em outra cor?
+106,WhatsApp,Quero cancelar a compra. Item: luminária.
+107,WhatsApp,"Se eu desistir da compra, como funciona a devolução? Item: cafeteira."
+108,WhatsApp,"Demorou um pouco, mas valeu a espera. Item: cafeteira."
+109,WhatsApp,Como faço para trocar o tamanho? Item: luminária.
+110,WhatsApp,Qual é o prazo de entrega para cadeira?
+111,Site,"Comprei cadeira por engano, cancelem por favor."
+112,App,O atendimento resolveu tudo em minutos. Pedido: luminária.
+113,App,Embalagem caprichada. Item: cafeteira.
+114,Site,Produto mochila: veio diferente da foto do site.
+115,App,A caixa chegou aberta. Item: teclado.
+116,App,Embalagem caprichada. Item: relógio.
+117,WhatsApp,Segunda compra de tênis e continuo satisfeito.
+118,WhatsApp,"Chegou antes do prazo, adorei! Item: tênis."
+119,WhatsApp,"Produto relógio: qualidade excelente, recomendo."
+120,App,Como faço para trocar o tamanho? Item: tênis.
+121,WhatsApp,Como cancelo o pedido de cafeteira? Não quero mais.
+122,Site,"Ótimo, mais um dia sem receber o pedido. Parabéns pela demora. Item: relógio."
+123,App,Vocês têm cadeira em outra cor?
+124,App,"Chegou antes do prazo, adorei! Item: fone."
+125,WhatsApp,Paguei frete rápido e levou duas semanas. Item: relógio.
+126,Site,"Não preciso mais de tênis, podem estornar?"
+127,WhatsApp,Como faço para trocar o tamanho? Item: cafeteira.
+128,WhatsApp,Item teclado: tem garantia de quanto tempo?
+129,App,Desisti da compra porque achei mais barato. Item: luminária.
+130,App,"Demorou um pouco, mas valeu a espera. Item: mochila."
+131,WhatsApp,Desisti da compra porque achei mais barato. Item: teclado.
+132,App,Recebi relógio com defeito e quero uma solução.
+133,App,Produto luminária: veio diferente da foto do site.
+134,App,"Produto luminária: qualidade excelente, recomendo."
+135,WhatsApp,Vocês têm relógio em outra cor?
+136,App,Segunda compra de cadeira e continuo satisfeito.
+137,WhatsApp,Desisti da compra porque achei mais barato. Item: fone.
+138,App,Quero cancelar a compra. Item: cafeteira.
+139,Site,A caixa chegou aberta. Item: relógio.
+140,App,"Se eu desistir da compra, como funciona a devolução? Item: relógio."
+141,WhatsApp,Como faço para trocar o tamanho? Item: fone.
+142,App,Produto fone: veio diferente da foto do site.
+143,WhatsApp,Como cancelo o pedido de fone? Não quero mais.
+144,WhatsApp,"Não preciso mais de teclado, podem estornar?"
+145,App,O pedido do item fone está atrasado e ninguém responde.
+146,WhatsApp,Paguei frete rápido e levou duas semanas. Item: luminária.
+147,App,"Demorou um pouco, mas valeu a espera. Item: teclado."
+148,Site,"Se eu desistir da compra, como funciona a devolução? Item: cadeira."
+149,WhatsApp,Posso retirar cadeira na loja?
+150,WhatsApp,"Chegou antes do prazo, adorei! Item: teclado."
+151,WhatsApp,"Produto teclado: qualidade excelente, recomendo."
+152,WhatsApp,Vocês têm teclado em outra cor?
+153,Site,"Chegou antes do prazo, adorei! Item: mochila."
+154,Site,O atendimento resolveu tudo em minutos. Pedido: tênis.
+155,App,"Ótimo, mais um dia sem receber o pedido. Parabéns pela demora. Item: cafeteira."
+156,WhatsApp,"Não preciso mais de fone, podem estornar?"
+157,WhatsApp,"Demorou um pouco, mas valeu a espera. Item: fone."
+158,Site,Recebi mochila com defeito e quero uma solução.
+159,App,Qual é o prazo de entrega para cafeteira?
+160,Site,"Comprei luminária por engano, cancelem por favor."
+161,Site,"Comprei cafeteira por engano, cancelem por favor."
+162,App,A caixa chegou aberta. Item: fone.
+163,WhatsApp,Como cancelo o pedido de luminária? Não quero mais.
+164,WhatsApp,Qual é o prazo de entrega para tênis?
+165,Site,Item tênis: tem garantia de quanto tempo?
+166,Site,Quero cancelar a compra. Item: teclado.
+167,Site,A caixa chegou aberta. Item: cafeteira.
+168,App,Recebi cafeteira com defeito e quero uma solução.
+169,App,O atendimento resolveu tudo em minutos. Pedido: mochila.
+170,Site,A caixa chegou aberta. Item: tênis.
+171,WhatsApp,Como cancelo o pedido de mochila? Não quero mais.
+172,WhatsApp,O pedido do item tênis está atrasado e ninguém responde.
+173,App,"Chegou antes do prazo, adorei! Item: relógio."
+174,App,Paguei frete rápido e levou duas semanas. Item: cadeira.
+175,WhatsApp,"Não preciso mais de mochila, podem estornar?"
+176,App,"Cancelem o pedido, o prazo não me atende. Item: mochila."
+177,WhatsApp,O atendimento resolveu tudo em minutos. Pedido: relógio.
+178,Site,Paguei frete rápido e levou duas semanas. Item: mochila.
+179,App,Recebi cadeira com defeito e quero uma solução.
+180,Site,Quero cancelar a compra. Item: cadeira.
+181,App,O pedido do item luminária está atrasado e ninguém responde.
+182,App,Já é a segunda vez que tenho problema com relógio.
+183,Site,Segunda compra de mochila e continuo satisfeito.
+184,Site,Paguei frete rápido e levou duas semanas. Item: tênis.
+185,App,"Não preciso mais de cadeira, podem estornar?"
+186,Site,Quero cancelar a compra. Item: relógio.
+187,WhatsApp,Vocês têm cafeteira em outra cor?
+188,WhatsApp,Segunda compra de fone e continuo satisfeito.
+189,Site,"Comprei mochila por engano, cancelem por favor."
+190,WhatsApp,Embalagem caprichada. Item: fone.
+191,WhatsApp,Paguei frete rápido e levou duas semanas. Item: cafeteira.
+192,WhatsApp,Item fone: tem garantia de quanto tempo?
+193,App,O pedido do item mochila está atrasado e ninguém responde.
+194,WhatsApp,Recebi tênis com defeito e quero uma solução.
+195,WhatsApp,O atendimento resolveu tudo em minutos. Pedido: teclado.
+196,Site,"Chegou antes do prazo, adorei! Item: cadeira."
+197,WhatsApp,Como cancelo o pedido de teclado? Não quero mais.
+198,App,"Se eu desistir da compra, como funciona a devolução? Item: tênis."
+199,App,"Cancelem o pedido, o prazo não me atende. Item: luminária."
+200,Site,Item mochila: tem garantia de quanto tempo?

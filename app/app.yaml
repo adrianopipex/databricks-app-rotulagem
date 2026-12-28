@@ -1,0 +1,8 @@
+command: ["streamlit", "run", "app.py"]
+
+env:
+  # Chave do recurso "SQL warehouse" adicionado ao app na tela do Databricks
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: ESQUEMA
+    value: workspace.rotulagem
