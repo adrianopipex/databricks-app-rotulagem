@@ -122,7 +122,7 @@ python -m venv .venv
 .venv\Scripts\python data/criar_banco_local.py local.db
 $env:BANCO_LOCAL = "$PWD\local.db"
 cd app
-..\.venv\Scripts\python -m streamlit run app.py
+..\.venv\Scripts\python iniciar.py
 ```
 
 Nesse modo o app usa SQLite no lugar do Databricks. Para treinar com o CSV baixado do app, volte à raiz e rode `.venv\Scripts\python databricks/modelo.py treino.csv`. Para os testes, rode `.venv\Scripts\python -m pytest tests` na raiz.

@@ -1,4 +1,4 @@
-command: ["streamlit", "run", "app.py"]
+command: ["python", "iniciar.py"]
 
 env:
   # Chave do recurso "SQL warehouse" adicionado ao app na tela do Databricks

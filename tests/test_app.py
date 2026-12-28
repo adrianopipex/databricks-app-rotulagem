@@ -1,4 +1,5 @@
 import importlib
+import re
 import sys
 from pathlib import Path
 
@@ -115,3 +116,15 @@ def test_tela_revisa_divergencia(banco):
     assert not tela.exception
     r = banco.ler_rotulos()
     assert r.loc[r["tipo"] == "decisao", "id_mensagem"].tolist() == [numero]
+
+
+def test_pagina_declarada_em_portugues(tmp_path):
+    import iniciar
+
+    original = Path(iniciar.streamlit.__file__).parent / "static" / "index.html"
+    pagina = tmp_path / "index.html"
+    html = re.sub("<html[^>]*>", '<html lang="en">', original.read_text(encoding="utf-8"))
+    pagina.write_text(html, encoding="utf-8")
+    assert iniciar.declarar_portugues(pagina)
+    assert '<html lang="pt-BR" translate="no"' in pagina.read_text(encoding="utf-8")
+    assert iniciar.declarar_portugues(pagina)  # repetir não muda nada
