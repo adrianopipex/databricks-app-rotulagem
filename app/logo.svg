@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Rotula: balão de mensagem em forma de etiqueta, com um visto">
+  <path d="M84 36 H204 A28 28 0 0 1 232 64 V156 A28 28 0 0 1 204 184 H126 L76 228 V184 H52 A28 28 0 0 1 24 156 V96 Z" fill="#E5B54A"/>
+  <circle cx="74" cy="86" r="12" fill="#0E1B2A"/>
+  <path d="M106 122 L134 150 L188 90" fill="none" stroke="#0E1B2A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

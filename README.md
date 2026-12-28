@@ -1,4 +1,6 @@
-# App de rotulagem de dados com Databricks Apps
+<img src="app/logo.svg" alt="Logo do Rotula" width="96">
+
+# Rotula: app de rotulagem de dados com Databricks Apps
 
 Um app em Streamlit, hospedado no Databricks Apps, para classificar mensagens de clientes e montar o conjunto de treino de um modelo de texto. Cada clique vira uma linha em uma tabela Delta.
 
@@ -13,6 +15,24 @@ As 200 mensagens são fictícias. Os 40 rótulos iniciais são de uma avaliadora
 | Rotular | Mostra uma mensagem por vez e grava a categoria escolhida |
 | Qualidade dos rótulos | Concordância entre duas pessoas, kappa de Cohen e revisão das divergências |
 | Conjunto de treino | Exemplos prontos, com download em CSV |
+
+## Como as pessoas usam
+
+1. Duas pessoas ou mais abrem o app e classificam as mesmas mensagens, sem ver a resposta uma da outra.
+2. Quando concordam, a mensagem vai direto para o conjunto de treino.
+3. Quando discordam, ela aparece em **Divergências para revisar**, e alguém decide a categoria final.
+4. A equipe de ciência de dados baixa o CSV, ou lê as tabelas Delta, e treina o modelo.
+
+As definições de cada categoria ficam em **Como usar**, dentro do app. Se a concordância estiver baixa, o primeiro passo é melhorar essas definições.
+
+## O que a equipe de ciência de dados recebe
+
+| Entrega | Uso |
+|---|---|
+| Mensagens com categoria final | Treinar e avaliar um classificador de texto |
+| Concordância e kappa | Saber se os rótulos são confiáveis antes de treinar |
+| Divergências | Encontrar categorias mal definidas ou mensagens ambíguas |
+| Histórico de quem rotulou e quando | Auditar e refazer o conjunto de treino |
 
 ## Arquitetura
 

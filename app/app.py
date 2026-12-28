@@ -1,10 +1,28 @@
+from pathlib import Path
+
 import altair as alt
 import streamlit as st
 
 import banco
 import regras
 
-st.set_page_config(page_title="Rotulagem de mensagens", page_icon="🏷️", layout="wide")
+LOGO = str(Path(__file__).parent / "logo.svg")
+COMO_USAR = """
+**1. Rotular.** Leia a mensagem e escolha o que o cliente quer. Na dúvida, clique em *Pular por enquanto*.
+
+| Categoria | Escolha quando o cliente... |
+|---|---|
+| Reclamação | relata um problema ou está insatisfeito, mesmo com ironia |
+| Dúvida | pede uma informação, inclusive sobre trocas e devoluções |
+| Elogio | termina satisfeito, mesmo citando um detalhe ruim |
+| Cancelamento | já decidiu cancelar ou pede estorno |
+
+**2. Conferir a qualidade.** Cada mensagem precisa da opinião de duas pessoas. Quando elas discordam, alguém revisa e decide a categoria final.
+
+**3. Baixar o conjunto de treino.** Só entram mensagens com consenso ou já revisadas.
+"""
+
+st.set_page_config(page_title="Rotula", page_icon=LOGO, layout="wide")
 
 
 def pessoa_logada():
@@ -52,10 +70,18 @@ rotulos = rotulos_em_cache()
 consolidado = regras.consolidar(mensagens, rotulos)
 treino = regras.conjunto_treino(consolidado)
 
-st.title("Rotulagem de mensagens")
-st.caption(f"Você está rotulando como **{pessoa}**")
+coluna_logo, coluna_titulo = st.columns([1, 9], vertical_alignment="center")
+coluna_logo.image(LOGO, width=88)
+coluna_titulo.title("Rotula", anchor=False)
+coluna_titulo.caption(
+    f"Rotulagem de mensagens para ciência de dados · você está rotulando como **{pessoa}**"
+)
 if "erro" in st.session_state:
     st.error(st.session_state.pop("erro"))
+
+# Abre sozinho para quem ainda não rotulou nada
+with st.expander("Como usar", expanded=pessoa not in set(rotulos["pessoa"])):
+    st.markdown(COMO_USAR)
 
 aba_rotular, aba_qualidade, aba_treino = st.tabs(
     ["Rotular", "Qualidade dos rótulos", "Conjunto de treino"]
@@ -106,8 +132,8 @@ with aba_qualidade:
         x=alt.X("Mensagens", title=None, axis=None),
     )
     st.altair_chart(
-        barras.mark_bar(color="#D9A441", cornerRadiusEnd=4)
-        + barras.mark_text(align="left", dx=6, color="#F4F6F8").encode(text="Mensagens"),
+        barras.mark_bar(color="#E5B54A", cornerRadiusEnd=4)
+        + barras.mark_text(align="left", dx=6, color="#FFFFFF").encode(text="Mensagens"),
         width="stretch",
     )
 
