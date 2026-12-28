@@ -1,13 +1,20 @@
 # Databricks notebook source
 # MAGIC %md
 # MAGIC # 2. Dar as permissões ao app
-# MAGIC O app tem identidade própria (service principal). Copie o valor de `DATABRICKS_CLIENT_ID` na aba **Environment** do app, cole no campo acima e execute.
+# MAGIC O app tem identidade própria (service principal). 
+# MAGIC
+# MAGIC 1. Execute só a próxima célula. Ela cria o campo `id_do_app`.
+# MAGIC 2. Na página inicial do app, copie o **App ID**.
+# MAGIC 3. Neste notebook, abra o painel **Parameters** na lateral esquerda, cole o valor em `id_do_app` e clique em **Run all**.
+
+# COMMAND ----------
+
+dbutils.widgets.text("id_do_app", "")
 
 # COMMAND ----------
 
 import uuid
 
-dbutils.widgets.text("id_do_app", "")
 # Validar como UUID impede que outro texto entre no comando SQL
 id_do_app = str(uuid.UUID(dbutils.widgets.get("id_do_app").strip()))
 

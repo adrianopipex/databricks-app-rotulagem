@@ -80,20 +80,23 @@ Pré-requisito: uma conta no [Databricks Free Edition](https://www.databricks.co
 
 ### 2. Criar o app
 
-1. No seletor de aplicativos, no canto superior direito, abra **Databricks Apps** e clique em **Create app**. Escolha criar um app personalizado e dê o nome `rotulagem`.
-2. Na configuração do Git, informe o endereço deste repositório e a branch `main`. Por ser público, ele não precisa de credencial.
-3. Em recursos, adicione o **SQL warehouse** com a permissão *Can use* e mantenha a chave `sql-warehouse`. O `app.yaml` usa essa chave.
+1. No seletor de aplicativos, no canto superior direito, abra **Databricks Apps** e clique em **Create app > Create a custom app**.
+2. Em **Name app**, dê o nome `rotulagem`.
+3. Em **Configure Git repository**, informe o endereço deste repositório, a branch `main` e, em **Source code path**, `app`. Por ser público, ele não precisa de credencial.
+4. Em **Configure**, clique em **Add resource > SQL warehouse** e escolha o seu. Mantenha a permissão *Can use* e a chave `sql-warehouse`, que é a usada no `app.yaml`.
+5. Clique em **Create app** e espere a máquina ligar, o que leva de 2 a 3 minutos.
 
 ### 3. Dar as permissões
 
-1. Na aba **Environment** do app, copie o valor de `DATABRICKS_CLIENT_ID`.
-2. Abra `databricks/02_dar_permissoes`, cole o valor no campo `id_do_app` e execute.
+1. Abra `databricks/02_dar_permissoes` e execute só a primeira célula de código. Ela cria o campo `id_do_app`.
+2. Na página inicial do app, copie o **App ID**. Não use o *OAuth2 App Client ID* da aba Authorization, que é outro valor.
+3. No notebook, abra o painel **Parameters** na lateral esquerda, cole o valor e clique em **Run all**.
 
 ### 4. Publicar
 
-1. Na página do app, clique em **Deploy** e escolha **From Git**.
-2. Informe a branch `main` e, em **Source code path**, `app`.
-3. Quando terminar, abra o endereço do app e rotule a primeira mensagem.
+1. Na página do app, clique em **Deploy** e escolha **From Git**. Se preferir publicar de uma pasta do workspace, informe o caminho da pasta `app`.
+2. Quando o status mudar para **Running**, abra o endereço do app.
+3. No primeiro acesso, o Databricks pede autorização para o app identificar quem está usando.
 
 ### 5. Conferir
 
@@ -130,7 +133,8 @@ Nesse modo o app usa SQLite no lugar do Databricks. Para treinar com o CSV baixa
 |---|---|
 | Regras, gravação e telas | Testes automáticos e uso no computador, com SQLite |
 | Treino e avaliação do modelo | Testes automáticos e notebook simulado no computador |
-| Notebooks, permissões e publicação no Databricks Apps | Documentado, ainda não executado |
+| Criação das tabelas, permissões e publicação a partir de uma pasta do workspace | Executado no Databricks Free Edition em 28/12/2026 |
+| Uso do app publicado, treino no Databricks e publicação a partir do GitHub | Ainda não testado |
 
 ## Limites
 
