@@ -38,13 +38,28 @@ As definições de cada categoria ficam em **Como usar**, dentro do app. Se a co
 
 O notebook `03_treinar_modelo` treina um classificador simples (TF-IDF com regressão logística) e mede o acerto em 24 mensagens escritas à parte, que nunca entram no treino.
 
+Simulação no computador, com rótulos corretos:
+
 | Exemplos rotulados | Acerto nas 24 mensagens novas |
 |---:|---:|
 | 40 | 50% (12) |
 | 100 | 58% (14) |
 | 200 | 62% (15) |
 
-Chutar sempre a mesma categoria acerta 25%. Os números supõem rótulos corretos e podem mudar com os seus. Com só 24 mensagens, cada uma vale 4 pontos percentuais: o teste demonstra o processo e não prova que o modelo serve para uso real.
+Chutar sempre a mesma categoria acerta 25%. Com só 24 mensagens, cada uma vale 4 pontos percentuais: o teste demonstra o processo e não prova que o modelo serve para uso real.
+
+### Primeira execução no Databricks
+
+| Medida | Resultado |
+|---|---:|
+| Mensagens rotuladas por duas pessoas (uma fictícia) | 40 |
+| Concordância | 30% |
+| Kappa de Cohen | 0,07 |
+| Divergências, ainda sem revisão | 28 |
+| Exemplos que entraram no treino | 12 |
+| Acerto nas 24 mensagens novas | 33% (8) |
+
+A rotulagem foi feita com pressa, cerca de 3 segundos por mensagem. O kappa perto de zero mostra que a concordância foi quase a do acaso, sinal para revisar os rótulos antes de usar o modelo. Mesmo entre os 12 exemplos com consenso, 3 estavam errados: duas pessoas podem concordar no erro.
 
 O notebook também classifica o que ninguém rotulou e grava em `previsoes`, da menor para a maior confiança. As primeiras são boas candidatas para rotular em seguida.
 
@@ -136,7 +151,8 @@ Nesse modo o app usa SQLite no lugar do Databricks. Para treinar com o CSV baixa
 | Treino e avaliação do modelo | Testes automáticos e notebook simulado no computador |
 | Criação das tabelas, permissões e publicação a partir de uma pasta do workspace | Executado no Databricks Free Edition em 28/12/2026 |
 | App publicado: login, leitura das tabelas e abertura das telas | Conferido no Databricks em 28/12/2026 |
-| Gravação pelo app publicado, treino no Databricks e publicação a partir do GitHub | Ainda não testado |
+| Gravação dos rótulos pelo app publicado e notebook de treino | Executado no Databricks em 28/12/2026 |
+| Revisão de divergências no app publicado e publicação a partir do GitHub | Ainda não testado no Databricks |
 
 ## Limites
 
