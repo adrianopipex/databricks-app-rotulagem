@@ -67,6 +67,7 @@ O notebook também classifica o que ninguém rotulou e grava em `previsoes`, da 
 | A tabela de rótulos só recebe linhas novas | Mudar de opinião não apaga o histórico; o app usa a última |
 | A sugestão de outra pessoa não aparece ao rotular | Ver a resposta alheia influenciaria a escolha |
 | Identidade do app, sem token | Nenhuma senha no repositório |
+| Página declarada em português (`iniciar.py`) | Sem isso, o Chrome traduz o texto e muda as mensagens |
 | Escrita liberada só na tabela `rotulos` | O app não consegue alterar as mensagens |
 
 ## Como rodar no Databricks
@@ -134,7 +135,8 @@ Nesse modo o app usa SQLite no lugar do Databricks. Para treinar com o CSV baixa
 | Regras, gravação e telas | Testes automáticos e uso no computador, com SQLite |
 | Treino e avaliação do modelo | Testes automáticos e notebook simulado no computador |
 | Criação das tabelas, permissões e publicação a partir de uma pasta do workspace | Executado no Databricks Free Edition em 28/12/2026 |
-| Uso do app publicado, treino no Databricks e publicação a partir do GitHub | Ainda não testado |
+| App publicado: login, leitura das tabelas e abertura das telas | Conferido no Databricks em 28/12/2026 |
+| Gravação pelo app publicado, treino no Databricks e publicação a partir do GitHub | Ainda não testado |
 
 ## Limites
 
